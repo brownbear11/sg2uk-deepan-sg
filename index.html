@@ -87,10 +87,17 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px
 <p class="lede">We moved to Guildford in September 2026. Between starting school, going back to university and figuring out our first British autumn, we’ve been getting to know a new home together.</p>
 <a class="button" href="#the-move">Read our story</a>
 </div>
+{% assign homepage_photo = site.static_files | where: "path", "/homepage-photo/indexpic.jpg" | first %}
+{% if homepage_photo %}
+<figure>
+<img src="{{ homepage_photo.path | relative_url }}" alt="Surrey Journal homepage photo">
+</figure>
+{% else %}
 <figure>
 <img src="https://upload.wikimedia.org/wikipedia/commons/4/47/Guildford_Town_Bridge_-_geograph.org.uk_-_949855.jpg" width="640" height="427" alt="Guildford Town Bridge spanning the River Wey">
 <figcaption><span>THE RIVER WEY, GUILDFORD</span><a href="https://commons.wikimedia.org/wiki/File:Guildford_Town_Bridge_-_geograph.org.uk_-_949855.jpg">Graham Horn · CC BY-SA</a></figcaption>
 </figure>
+{% endif %}
 </section>
 <section id="the-move" class="chapter" aria-labelledby="move-title">
 <div class="wrap split">
