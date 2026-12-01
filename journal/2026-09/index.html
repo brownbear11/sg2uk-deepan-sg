@@ -1,3 +1,5 @@
+---
+---
 <!doctype html>
 <html lang="en-GB">
 <head>
@@ -7,7 +9,7 @@
 <style>
 :root {
   color-scheme: light;
-  --paper: #f7f6f4;
+  --paper: #f2f5fa;
   --ink: #17243b;
   --navy: #203b63;
   --red: #9e3345;
@@ -37,17 +39,17 @@ h3 { font-size: clamp(27px, 3vw, 36px); letter-spacing: -.025em; }
 .lede { max-width: 39ch; color: var(--muted); margin-block: 25px; }
 .button { color: white; background: var(--navy); display: inline-flex; align-items: center; gap: 20px; padding: 10px 18px; text-decoration: none; font-weight: 700; font-size: 14px; }
 .button:hover { background: #142844; }
-figure { margin: 0; padding: 9px; background: #fffefd; border: 1px solid var(--line); }
+figure { margin: 0; padding: 9px; background: #ffffff; border: 1px solid var(--line); }
 figure img { display: block; width: 100%; height: auto; aspect-ratio: 1.2; object-fit: cover; background: #dfe6ef; }
 figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-size: 11px; padding: 9px 3px 2px; }
 figcaption span { letter-spacing: .1em; font-weight: 700; }
-.chapter { background: #e9eef6; padding-block: 65px; }
+.chapter { background: #e3ebf7; padding-block: 65px; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
 .story p { margin: 0 0 14px; }
 .story p:last-child { margin-bottom: 0; }
 .weekends { padding-block: 70px; }
 .entries { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
-article { padding: 25px; border: 1px solid var(--line); background: #fffefd; }
+article { padding: 25px; border: 1px solid var(--line); background: #ffffff; }
 article p:last-child { margin-bottom: 0; color: var(--muted); }
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
 @media (max-width: 760px) {
@@ -66,9 +68,12 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px
 .entry h2 { font-size: clamp(30px, 5vw, 48px); }
 .entry section { border-top: 1px solid var(--line); padding-block: 32px; }
 .entry p { max-width: 65ch; }
-.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 18px; }
-.gallery img { aspect-ratio: auto; }
-.gallery figcaption { font-size: .9rem; }
+.photo-cover, .photo-more { margin-top: 18px; }
+.photo-cover img, .photo-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+.photo-more summary { cursor: pointer; font-weight: 700; }
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 12px; margin-top: 14px; }
+.entry .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 480px) { .entry .photo-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -105,6 +110,7 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px
 <p>Between errands, we made time to try the nearby playgrounds. There were swings, a tall yellow spiral slide and wooden bars to climb. We spotted a duck on the water, too.</p>
 <!-- Gallery order: playground.jpg (Swings and climbing frames seen from the playground gate.) | spiral-slide.jpg (The tall yellow spiral slide.) | climbing-bars.jpg (Testing out the wooden climbing bars.) | duck.jpg (A duck gliding past its reflection.) -->
 </section>
+{% include journal-photos.html folder="2026-09" %}
 </main>
 </body>
 </html>
