@@ -1,3 +1,5 @@
+---
+---
 <!doctype html>
 <html lang="en-GB">
 <head>
@@ -65,9 +67,12 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px
 .entry h2 { font-size: clamp(30px, 5vw, 48px); }
 .entry section { border-top: 1px solid var(--line); padding-block: 32px; }
 .entry p { max-width: 65ch; }
-.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 18px; }
-.gallery img { aspect-ratio: auto; }
-.gallery figcaption { font-size: .9rem; }
+.photo-cover, .photo-more { margin-top: 18px; }
+.photo-cover img, .photo-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+.photo-more summary { cursor: pointer; font-weight: 700; }
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 12px; margin-top: 14px; }
+.entry .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 480px) { .entry .photo-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -104,6 +109,7 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px
 <p>Between errands, we made time to try the nearby playgrounds. There were swings, a tall yellow spiral slide and wooden bars to climb. We spotted a duck on the water, too.</p>
 <!-- Gallery order: playground.jpg (Swings and climbing frames seen from the playground gate.) | spiral-slide.jpg (The tall yellow spiral slide.) | climbing-bars.jpg (Testing out the wooden climbing bars.) | duck.jpg (A duck gliding past its reflection.) -->
 </section>
+{% include journal-photos.html folder="2026-09" %}
 </main>
 </body>
 </html>
