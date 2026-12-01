@@ -1,0 +1,63 @@
+:root {
+  --midnight: #111f38;
+  --panel: #101d35;
+  --ice: #eaf1fb;
+  --light-text: #f7faff;
+  --light-muted: #d8e3f7;
+  --light-accent: #ff9ca8;
+  --crimson: #c82845;
+  --flag-opacity: .6;
+}
+html { background: var(--midnight); }
+body {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background: var(--midnight);
+  color: var(--light-text);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("union-jack.svg") center / cover no-repeat;
+  opacity: var(--flag-opacity);
+}
+.site-header { border-color: #9db2cf80; }
+.intro, .entry > header {
+  padding: clamp(22px, 4vw, 42px);
+  background: var(--panel);
+  border: 1px solid #9db2cf59;
+  border-radius: 14px;
+}
+.hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 36px); }
+.hero h1 { font-size: clamp(42px, 5.2vw, 76px); }
+.entry > header { margin-bottom: 24px; }
+.intro .lede, .entry > header > p:last-child { color: var(--light-muted); }
+.entry > header > p:last-child { margin-bottom: 0; }
+.label, h1 em { color: var(--light-accent); }
+.chapter { background: var(--panel); }
+.weekends > .label, .weekends > h2 {
+  width: fit-content;
+  padding: 8px 15px;
+  background: var(--panel);
+  border-radius: 8px;
+}
+.weekends > .label { margin-bottom: 6px; }
+.entries article, .entry section {
+  background: var(--ice);
+  color: #102544;
+  border: 1px solid #c5d4e8;
+  border-top: 4px solid var(--crimson);
+  border-radius: 12px;
+}
+.entries article .label { color: #a81835; }
+.entry section { margin-bottom: 18px; padding: clamp(20px, 3.5vw, 34px); }
+.entry section > p { color: #344763; }
+figure { background: var(--ice); border-radius: 12px; }
+figure img { border-radius: 5px; }
+footer { background: var(--panel); color: var(--light-muted); border-color: #9db2cf59; }
+a:focus-visible { outline-color: #db526a; }
+@media (max-width: 760px) { .hero { grid-template-columns: 1fr; } }
