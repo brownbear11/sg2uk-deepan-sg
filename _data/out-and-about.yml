@@ -1,0 +1,25 @@
+# Cards appear in the order below. Copy a block to add another card.
+# Upload photos to journal/<folder>/ on main.
+# Set cover to an exact filename, including its extension, or leave it blank
+# to use the first photo by filename. Keep September photo numbers for the story.
+# Optional: date adds a machine-readable date, and url links to an existing page.
+
+- title: "Settling in"
+  label: "September 2026"
+  date: "2026-09"
+  description: "We landed with trolleys full of luggage, got to know Guildford, picked up our car and made an IKEA trip for kitchenware. The kids found a few playgrounds along the way."
+  folder: "2026-09"
+  cover: ""
+  url: "journal/2026-09/"
+
+- title: "A Saturday in Oxford"
+  label: "OXFORD · NOVEMBER 2026"
+  description: "We left the car at a park and ride and took the bus into town. The Museum of Natural History was on the itinerary, and pizza won the lunch vote before we headed to Bicester Village."
+  folder: "2026-11-oxford"
+  cover: ""
+
+- title: "Christmas lights in London"
+  label: "LONDON · NOVEMBER 2026"
+  description: "Regent Street’s Christmas lights were the one thing we had to see. We walked through the West End after dark to see the lights."
+  folder: "2026-11-london-christmas-lights"
+  cover: ""

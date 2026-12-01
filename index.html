@@ -110,15 +110,14 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px
 <p class="label">THE WEEKEND JOURNAL</p>
 <h2 id="weekends-title">Out and about</h2>
 <div class="entries">
-<article><p class="label"><time datetime="2026-09">September 2026</time></p><h3><a href="journal/2026-09/">Settling in</a></h3><p>We landed with trolleys full of luggage, got to know Guildford, picked up our car and made an IKEA trip for kitchenware. The kids found a few playgrounds along the way.</p>
-{% include journal-photos.html folder="2026-09" style="card" %}
+{% for card in site.data.out-and-about %}
+<article>
+  <p class="label">{% if card.date %}<time datetime="{{ card.date | escape }}">{{ card.label | escape }}</time>{% else %}{{ card.label | escape }}{% endif %}</p>
+  <h3>{% if card.url %}<a href="{{ card.url | relative_url | escape }}">{{ card.title | escape }}</a>{% else %}{{ card.title | escape }}{% endif %}</h3>
+  <p>{{ card.description | escape }}</p>
+  {% include journal-photos.html folder=card.folder style="card" cover=card.cover %}
 </article>
-<article><p class="label">OXFORD · NOVEMBER 2026</p><h3>A Saturday in Oxford</h3><p>We left the car at a park and ride and took the bus into town. The Museum of Natural History was on the itinerary, and pizza won the lunch vote before we headed to Bicester Village.</p>
-{% include journal-photos.html folder="2026-11-oxford" style="card" %}
-</article>
-<article><p class="label">LONDON · NOVEMBER 2026</p><h3>Christmas lights in London</h3><p>Regent Street’s Christmas lights were the one thing we had to see. We walked through the West End after dark to see the lights.</p>
-{% include journal-photos.html folder="2026-11-london-christmas-lights" style="card" %}
-</article>
+{% endfor %}
 </div>
 </section>
 </main>

@@ -2,6 +2,15 @@
 {%- assign prefix_length = photo_prefix | size -%}
 {%- assign supported_extensions = '.jpg,.jpeg,.png,.webp,.avif,.gif' | split: ',' -%}
 {%- assign photos = site.static_files | sort_natural: 'path' -%}
+{%- assign selected_cover = '' -%}
+{%- if include.style == 'card' and include.cover and include.cover != '' -%}
+  {%- assign cover_path = photo_prefix | append: include.cover -%}
+  {%- assign cover_file = site.static_files | where: 'path', cover_path | first -%}
+  {%- assign cover_extension = cover_file.extname | downcase -%}
+  {%- if cover_file and supported_extensions contains cover_extension -%}
+    {%- assign selected_cover = cover_file.path -%}
+  {%- endif -%}
+{%- endif -%}
 {%- assign cover = '' -%}
 {%- capture thumbnails -%}
   {%- for photo in photos -%}
@@ -19,7 +28,9 @@
       {%- capture photo_link -%}
         <a href="{{ photo_url | escape }}"><img src="{{ photo_url | escape }}" alt="{{ photo_label | escape }}" loading="lazy" decoding="async"></a>
       {%- endcapture -%}
-      {%- if cover == '' and include.style == 'card' -%}
+      {%- if include.style == 'card' and photo.path == selected_cover -%}
+        {%- assign cover = photo_link -%}
+      {%- elsif include.style == 'card' and selected_cover == '' and cover == '' -%}
         {%- assign cover = photo_link -%}
       {%- else -%}
         {{ photo_link }}
