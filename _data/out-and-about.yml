@@ -5,12 +5,24 @@
 # Optional: date adds a machine-readable date, and url links to an existing page.
 
 - title: "Settling in"
-  label: "September 2026"
+  label: "GUILDFORD · SEPTEMBER 2026"
   date: "2026-09"
   description: "We landed with trolleys full of luggage, got to know Guildford, picked up our car and made an IKEA trip for kitchenware. The kids found a few playgrounds along the way."
   folder: "2026-09"
   cover: ""
   url: "journal/2026-09/"
+
+- title: "Chitchester Roman Baths"
+  label: "CHICHESTER - WEST SUSSEX · OCTOBER 2026"
+  description: "We spent a day exploring Chichester together. Roman Baths, Catherdral and taking our time as we wandered through the city."
+  folder: "2026-10-Chitchester"
+  cover: "chit.jpg"
+
+  - title: "Getting lost at Hampton Court Palace"
+  label: "HAMPTON COURT PALACE - SURREY · OCTOBER 2026"
+  description: "We visited Hampton Court Palace, and the famous maze was a highlight for the kids. Finding our way through the twists and turns was half the fun. The stags at Princess Diana park was a highlight."
+  folder: "2026-10-Hampton"
+  cover: "chit.jpg"
 
 - title: "A Saturday in Oxford"
   label: "OXFORD · NOVEMBER 2026"
