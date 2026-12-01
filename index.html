@@ -1,3 +1,5 @@
+---
+---
 <!doctype html>
 <html lang="en-GB">
 <head>
@@ -10,7 +12,7 @@
 <style>
 :root {
   color-scheme: light;
-  --paper: #f7f6f4;
+  --paper: #f2f5fa;
   --ink: #17243b;
   --navy: #203b63;
   --red: #9e3345;
@@ -40,17 +42,17 @@ h3 { font-size: clamp(27px, 3vw, 36px); letter-spacing: -.025em; }
 .lede { max-width: 39ch; color: var(--muted); margin-block: 25px; }
 .button { color: white; background: var(--navy); display: inline-flex; align-items: center; gap: 20px; padding: 10px 18px; text-decoration: none; font-weight: 700; font-size: 14px; }
 .button:hover { background: #142844; }
-figure { margin: 0; padding: 9px; background: #fffefd; border: 1px solid var(--line); }
+figure { margin: 0; padding: 9px; background: #ffffff; border: 1px solid var(--line); }
 figure img { display: block; width: 100%; height: auto; aspect-ratio: 1.2; object-fit: cover; background: #dfe6ef; }
 figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-size: 11px; padding: 9px 3px 2px; }
 figcaption span { letter-spacing: .1em; font-weight: 700; }
-.chapter { background: #e9eef6; padding-block: 65px; }
+.chapter { background: #e3ebf7; padding-block: 65px; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
 .story p { margin: 0 0 14px; }
 .story p:last-child { margin-bottom: 0; }
 .weekends { padding-block: 70px; }
 .entries { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
-article { padding: 25px; border: 1px solid var(--line); background: #fffefd; }
+article { padding: 25px; border: 1px solid var(--line); background: #ffffff; }
 article p:last-child { margin-bottom: 0; color: var(--muted); }
 footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
 @media (max-width: 760px) {
@@ -63,6 +65,12 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+.photo-cover, .photo-more { margin-top: 18px; }
+.photo-cover img, .photo-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+.photo-more summary { cursor: pointer; font-weight: 700; }
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 12px; margin-top: 14px; }
+.entry .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 480px) { .entry .photo-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -94,9 +102,15 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px
 <p class="label">THE WEEKEND JOURNAL</p>
 <h2 id="weekends-title">Out and about</h2>
 <div class="entries">
-<article><p class="label"><time datetime="2026-09">September 2026</time></p><h3><a href="journal/2026-09/">Settling in</a></h3><p>We landed with trolleys full of luggage, got to know Guildford, picked up our car and made an IKEA trip for kitchenware. The kids found a few playgrounds along the way.</p></article>
-<article><p class="label">OXFORD · NOVEMBER 2026</p><h3>A Saturday in Oxford</h3><p>We left the car at a park and ride and took the bus into town. The Museum of Natural History was on the itinerary, and pizza won the lunch vote before we headed to Bicester Village.</p></article>
-<article><p class="label">LONDON · NOVEMBER 2026</p><h3>Christmas lights in London</h3><p>Regent Street’s Christmas lights were the one thing we had to see. We walked through the West End after dark to see the lights.</p></article>
+<article><p class="label"><time datetime="2026-09">September 2026</time></p><h3><a href="journal/2026-09/">Settling in</a></h3><p>We landed with trolleys full of luggage, got to know Guildford, picked up our car and made an IKEA trip for kitchenware. The kids found a few playgrounds along the way.</p>
+{% include journal-photos.html folder="2026-09" style="card" %}
+</article>
+<article><p class="label">OXFORD · NOVEMBER 2026</p><h3>A Saturday in Oxford</h3><p>We left the car at a park and ride and took the bus into town. The Museum of Natural History was on the itinerary, and pizza won the lunch vote before we headed to Bicester Village.</p>
+{% include journal-photos.html folder="2026-11-oxford" style="card" %}
+</article>
+<article><p class="label">LONDON · NOVEMBER 2026</p><h3>Christmas lights in London</h3><p>Regent Street’s Christmas lights were the one thing we had to see. We walked through the West End after dark to see the lights.</p>
+{% include journal-photos.html folder="2026-11-london-christmas-lights" style="card" %}
+</article>
 </div>
 </section>
 </main>
