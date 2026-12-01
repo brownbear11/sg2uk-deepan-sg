@@ -1,0 +1,38 @@
+{%- assign photo_prefix = include.folder | prepend: '/journal/' | append: '/' -%}
+{%- assign prefix_length = photo_prefix | size -%}
+{%- assign supported_extensions = '.jpg,.jpeg,.png,.webp,.avif,.gif' | split: ',' -%}
+{%- assign photos = site.static_files | sort_natural: 'path' -%}
+{%- assign cover = '' -%}
+{%- capture thumbnails -%}
+  {%- for photo in photos -%}
+    {%- assign prefix = photo.path | slice: 0, prefix_length -%}
+    {%- assign extension = photo.extname | downcase -%}
+    {%- if prefix == photo_prefix and supported_extensions contains extension -%}
+      {%- assign photo_url = photo.path | relative_url | uri_escape -%}
+      {%- assign photo_label = photo.name | remove: photo.extname | replace: '-', ' ' | replace: '_', ' ' -%}
+      {%- capture photo_link -%}
+        <a href="{{ photo_url | escape }}"><img src="{{ photo_url | escape }}" alt="{{ photo_label | escape }}" loading="lazy" decoding="async"></a>
+      {%- endcapture -%}
+      {%- if cover == '' and include.style == 'card' -%}
+        {%- assign cover = photo_link -%}
+      {%- else -%}
+        {{ photo_link }}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign thumbnails = thumbnails | strip -%}
+{%- if include.style == 'card' -%}
+  {%- if cover != '' -%}<div class="photo-cover">{{ cover }}</div>{%- endif -%}
+  {%- if thumbnails != '' -%}
+    <details class="photo-more">
+      <summary>More photos</summary>
+      <div class="photo-grid">{{ thumbnails }}</div>
+    </details>
+  {%- endif -%}
+{%- elsif thumbnails != '' -%}
+  <section aria-labelledby="photos-title">
+    <h2 id="photos-title">September in photos</h2>
+    <div class="photo-grid">{{ thumbnails }}</div>
+  </section>
+{%- endif -%}
