@@ -66,13 +66,15 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px
 .entry { max-width: 930px; padding-block: 48px; }
 .entry h1 { font-size: clamp(42px, 7vw, 78px); }
 .entry h2 { font-size: clamp(30px, 5vw, 48px); }
-.entry section { border-top: 1px solid var(--line); padding-block: 32px; }
+.entry section { border-top: 1px solid var(--line); padding-block: 28px 36px; }
 .entry p { max-width: 65ch; }
 .photo-cover, .photo-more { margin-top: 18px; }
 .photo-cover img, .photo-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
 .photo-more summary { cursor: pointer; font-weight: 700; }
 .photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 12px; margin-top: 14px; }
-.entry .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.entry .photo-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr)); max-width: 760px; gap: 14px; }
+.entry .photo-grid a:only-child { max-width: 620px; }
+.entry .photo-grid img { aspect-ratio: auto; height: auto; }
 @media (max-width: 480px) { .entry .photo-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -83,34 +85,33 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px
 <section>
 <h2>The flight</h2>
 <p>After leaving Singapore, we landed at Heathrow on 7 September.</p>
-<!-- Gallery order: plane.jpg (The kids by the terminal window, with the plane at the gate.) -->
+{% include journal-photos.html folder="2026-09" first=0 last=1 %}
 </section>
 <section>
 <h2>All those suitcases</h2>
 <p>The next job was rounding up the luggage. Seeing it all stacked on trolleys made the move feel real.</p>
-<!-- Gallery order: luggage.jpg (Our luggage piled onto airport trolleys.) -->
+{% include journal-photos.html folder="2026-09" first=2 last=2 %}
 </section>
 <section>
 <h2>Getting to know Guildford</h2>
 <p>We unpacked, took our first walks around Guildford and sat down together for fish and chips. There was plenty to notice, from the tall church spire to the flowers along the pavement.</p>
-<!-- Gallery order: unpacking.jpg (Taking a break together while we unpacked.) | guildford-walk.jpg (Getting our bearings on foot.) | flowers.jpg (A pause by the purple flowers.) | guildford-spire.jpg (A church spire against a bright blue sky.) | high-street.jpg (Coats on for a photo by the High Street sign.) | fish-and-chips.jpg (Fish, chips and peas around the table.) -->
+{% include journal-photos.html folder="2026-09" first=3 last=8 %}
 </section>
 <section>
 <h2>Getting a car</h2>
 <p>We picked up our blue Mazda CX-5. With five of us and a list of errands, having a car made it easier to get out and explore.</p>
-<!-- Gallery order: mazda.jpg (Our blue Mazda at the dealership.) -->
+{% include journal-photos.html folder="2026-09" first=9 last=9 %}
 </section>
 <section>
 <h2>The IKEA run</h2>
 <p>We headed to IKEA for kitchenware and the bits we needed to start cooking in our new place.</p>
-<!-- Gallery order: ikea.jpg (A quick selfie in the IKEA warehouse.) -->
+{% include journal-photos.html folder="2026-09" first=10 last=10 %}
 </section>
 <section>
 <h2>Finding the playgrounds</h2>
 <p>Between errands, we made time to try the nearby playgrounds. There were swings, a tall yellow spiral slide and wooden bars to climb. We spotted a duck on the water, too.</p>
-<!-- Gallery order: playground.jpg (Swings and climbing frames seen from the playground gate.) | spiral-slide.jpg (The tall yellow spiral slide.) | climbing-bars.jpg (Testing out the wooden climbing bars.) | duck.jpg (A duck gliding past its reflection.) -->
+{% include journal-photos.html folder="2026-09" first=11 last=14 %}
 </section>
-{% include journal-photos.html folder="2026-09" %}
 </main>
 </body>
 </html>

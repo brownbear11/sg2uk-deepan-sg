@@ -8,8 +8,14 @@
     {%- assign prefix = photo.path | slice: 0, prefix_length -%}
     {%- assign extension = photo.extname | downcase -%}
     {%- if prefix == photo_prefix and supported_extensions contains extension -%}
+      {%- assign photo_number = photo.name | slice: 0, 2 | plus: 0 -%}
+      {%- if include.first and photo_number < include.first -%}{%- continue -%}{%- endif -%}
+      {%- if include.last and photo_number > include.last -%}{%- continue -%}{%- endif -%}
       {%- assign photo_url = photo.path | relative_url | uri_escape -%}
       {%- assign photo_label = photo.name | remove: photo.extname | replace: '-', ' ' | replace: '_', ' ' -%}
+      {%- if photo.name == '00BB0BC7-ABDD-465A-A2DF-E3D3C626062C_1_105_c.jpeg' -%}
+        {%- assign photo_label = 'The children by the airport window with the plane behind them' -%}
+      {%- endif -%}
       {%- capture photo_link -%}
         <a href="{{ photo_url | escape }}"><img src="{{ photo_url | escape }}" alt="{{ photo_label | escape }}" loading="lazy" decoding="async"></a>
       {%- endcapture -%}
@@ -31,8 +37,5 @@
     </details>
   {%- endif -%}
 {%- elsif thumbnails != '' -%}
-  <section aria-labelledby="photos-title">
-    <h2 id="photos-title">September in photos</h2>
-    <div class="photo-grid">{{ thumbnails }}</div>
-  </section>
+  <div class="photo-grid">{{ thumbnails }}</div>
 {%- endif -%}
