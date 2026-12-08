@@ -1,0 +1,50 @@
+#gate-header[hidden], #passcode-screen[hidden], #journal-content[hidden] { display: none; }
+.passcode-screen {
+  min-height: calc(100vh - 80px);
+  display: grid;
+  place-items: center;
+  padding-block: 24px;
+}
+.passcode-panel {
+  width: min(100%, 520px);
+  padding: clamp(24px, 5vw, 46px);
+  text-align: center;
+  background: var(--panel, #101d35);
+  color: #f7faff;
+  border: 1px solid #8099bb;
+  border-radius: 14px;
+}
+.passcode-panel::before {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin: 0 auto 18px;
+  background: #c82845;
+}
+.passcode-panel h1 { font-size: clamp(30px, 5vw, 45px); letter-spacing: -.035em; }
+.passcode-panel input, .passcode-panel button {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  border-radius: 8px;
+  font: inherit;
+}
+.passcode-panel input {
+  background: #0c182d;
+  color: #f7faff;
+  border: 1px solid #a9c5e7;
+  text-align: center;
+  font-size: 22px;
+  letter-spacing: .35em;
+}
+.passcode-panel button {
+  margin-top: 16px;
+  background: #eaf1fb;
+  color: #102544;
+  border: 0;
+  cursor: pointer;
+  font-weight: 700;
+}
+.passcode-panel :is(input, button):focus-visible { outline: 2px solid #ff9ca8; outline-offset: 3px; }
+#passcode-error { color: #ff9ca8; }

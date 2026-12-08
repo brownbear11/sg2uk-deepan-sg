@@ -1,0 +1,4 @@
+# Visitor gate. Set enabled to false to open the journal.
+# Keep the passcode quoted to preserve leading zeroes.
+enabled: true
+passcode: "070926"

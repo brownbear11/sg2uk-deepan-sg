@@ -73,8 +73,16 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px
 @media (max-width: 480px) { .entry .photo-grid { grid-template-columns: 1fr; } }
 </style>
 <link rel="stylesheet" href="{{ '/assets/midnight-navy.css' | relative_url }}">
+{% if site.data.access.enabled %}
+<link rel="stylesheet" href="{{ '/assets/journal-passcode.css' | relative_url }}">
+<script defer src="{{ '/assets/journal-passcode.js' | relative_url }}"></script>
+{% endif %}
 </head>
 <body>
+{% if site.data.access.enabled %}
+{% include journal-passcode.html %}
+<div id="journal-content" hidden>
+{% endif %}
 <header class="site-header wrap">
 <a class="brand" href="#"> Journal</a>
 <nav aria-label="Main navigation"><a href="#the-move">The move</a><a href="#weekends">Weekends</a></nav>
@@ -122,5 +130,6 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px
 </section>
 </main>
 <footer><div class="wrap"><a class="brand" href="#">Surrey Journal</a><span>Singapore → Guildford</span></div></footer>
+{% if site.data.access.enabled %}</div>{% endif %}
 </body>
 </html>

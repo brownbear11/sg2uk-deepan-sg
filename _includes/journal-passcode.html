@@ -1,0 +1,11 @@
+<header class="site-header wrap" id="gate-header"><span class="brand">Surrey Journal</span></header>
+<main class="passcode-screen wrap" id="passcode-screen">
+  <form class="passcode-panel" id="passcode-form" aria-labelledby="passcode-title" data-passcode="{{ site.data.access.passcode | escape }}">
+    <h1 id="passcode-title"><label for="journal-passcode">Enter your passcode</label></h1>
+    <p id="passcode-hint">Enter the six-digit code to open the journal.</p>
+    <input id="journal-passcode" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required aria-describedby="passcode-hint passcode-error">
+    <button type="submit">Unlock journal</button>
+    <p id="passcode-error" role="alert" hidden></p>
+    <noscript><p>Enable JavaScript to use the passcode screen.</p></noscript>
+  </form>
+</main>

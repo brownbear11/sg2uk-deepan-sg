@@ -78,8 +78,16 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px
 @media (max-width: 480px) { .entry .photo-grid { grid-template-columns: 1fr; } }
 </style>
 <link rel="stylesheet" href="{{ '/assets/midnight-navy.css' | relative_url }}">
+{% if site.data.access.enabled %}
+<link rel="stylesheet" href="{{ '/assets/journal-passcode.css' | relative_url }}">
+<script defer src="{{ '/assets/journal-passcode.js' | relative_url }}"></script>
+{% endif %}
 </head>
 <body>
+{% if site.data.access.enabled %}
+{% include journal-passcode.html %}
+<div id="journal-content" hidden>
+{% endif %}
 <header class="site-header wrap"><a class="brand" href="../../">Surrey Journal</a><nav aria-label="Main navigation"><a href="../../#weekends">Journal</a></nav></header>
 <main class="entry wrap">
 <header><p class="label"><time datetime="2026-09">September 2026</time> · Guildford</p><h1>Settling in</h1><p>Our first month in Surrey took us from airport trolleys to kitchenware aisles and playground slides.</p></header>
@@ -114,5 +122,6 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px
 {% include journal-photos.html folder="2026-09" first=11 last=14 %}
 </section>
 </main>
+{% if site.data.access.enabled %}</div>{% endif %}
 </body>
 </html>
