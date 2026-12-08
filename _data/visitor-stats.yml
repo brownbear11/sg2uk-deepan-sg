@@ -1,4 +1,3 @@
-# Paste the HTTPS image URL from your Flag Counter embed below.
-# Configure the counter to show country labels, visitor counts and page views.
+# Set enabled to false to hide the homepage visitor counter.
 enabled: true
-image_url: ""
+image_url: "https://s05.flagcounter.com/count2/S4SD/bg_101C31/txt_F4F7FF/border_101C31/columns_3/maxflags_12/viewers_0/labels_1/pageviews_1/flags_0/percent_0/"
