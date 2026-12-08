@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A family journal about moving from Singapore to Guildford in September 2026.">
-<title>From Singapore to Surrey · Family journal</title>
+<title>The Surrey Journal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
 <style>
@@ -77,17 +77,31 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px
 <link rel="stylesheet" href="{{ '/assets/journal-passcode.css' | relative_url }}">
 <script defer src="{{ '/assets/journal-passcode.js' | relative_url }}"></script>
 {% endif %}
+<style>
+.journal-masthead { padding: clamp(24px, 5vw, 46px) 0 18px; text-align: center; }
+.journal-name { margin: 0; font: 600 clamp(36px, 7vw, 78px)/1.08 var(--serif); letter-spacing: -.035em; }
+.journal-name::after { content: ""; display: block; width: 64px; height: 2px; margin: 12px auto 0; background: #a9d6ee; }
+.journal-subtitle { margin: 12px 0 0; color: #c8e4f5; font-size: .875rem; letter-spacing: .2em; text-transform: uppercase; }
+.visitor-stats { display: flex; justify-content: center; padding: 10px 14px; background: #101d35; border: 1px solid #8099bb; border-radius: 12px; }
+.visitor-stats img { display: block; max-width: 100%; height: auto; }
+</style>
 </head>
 <body>
 {% if site.data.access.enabled %}
 {% include journal-passcode.html %}
 <div id="journal-content" hidden>
 {% endif %}
-<header class="site-header wrap">
-<a class="brand" href="#"> Journal</a>
-<nav aria-label="Main navigation"><a href="#the-move">The move</a><a href="#weekends">Weekends</a></nav>
+<header class="journal-masthead wrap">
+  <p class="journal-name">The Surrey Journal</p>
+  <p class="journal-subtitle">A personal journal from Surrey</p>
 </header>
 <main>
+{% assign visitor_stats = site.data.visitor-stats %}
+{% if visitor_stats.enabled and visitor_stats.image_url and visitor_stats.image_url != "" %}
+<aside class="visitor-stats wrap" aria-label="Journal visitor statistics">
+  <img src="{{ visitor_stats.image_url | escape }}" alt="Journal page views and visitor counts by country">
+</aside>
+{% endif %}
 <section class="hero wrap" aria-labelledby="title">
 <div class="intro">
 <p class="label">A FAMILY JOURNAL · AUTUMN 2026</p>

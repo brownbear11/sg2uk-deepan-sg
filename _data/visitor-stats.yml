@@ -1,0 +1,4 @@
+# Paste the HTTPS image URL from your Flag Counter embed below.
+# Configure the counter to show country labels, visitor counts and page views.
+enabled: true
+image_url: ""
